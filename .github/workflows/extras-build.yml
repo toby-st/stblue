@@ -218,7 +218,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=databus23/helm-diff versioning=semver extractVersion=^v(?<version>.+)$
                     - name: helm-diff
-                      version: "3.15.15"
+                      version: "3.15.16"
                       url: "https://github.com/databus23/helm-diff/releases/download/v{version}/\
                           diff-{version}-linux-amd64.tgz"
                       sha: "https://github.com/databus23/helm-diff/releases/download/v{version}/\
