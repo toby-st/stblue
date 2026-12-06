@@ -50,7 +50,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=starship/starship versioning=semver extractVersion=^v(?<version>.+)$
                     - name: starship
-                      version: "1.27.0"
+                      version: "1.28.0"
                       url: "https://github.com/starship/starship/releases/download/v{version}/\
                           starship-x86_64-unknown-linux-gnu.tar.gz"
                       sha: "https://github.com/starship/starship/releases/download/v{version}/\
@@ -201,7 +201,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=helmfile/helmfile versioning=semver extractVersion=^v(?<version>.+)$
                     - name: helmfile
-                      version: "1.8.6"
+                      version: "1.8.7"
                       url: "https://github.com/helmfile/helmfile/releases/download/v{version}/\
                           helmfile_{version}_linux_amd64.tar.gz"
                       sha: "https://github.com/helmfile/helmfile/releases/download/v{version}/\
