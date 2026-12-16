@@ -95,6 +95,8 @@ fi
 
 shred -u "$MOK_PRIV"
 
+chmod 755 /opt
+
 pipx install --backend pip --system-site-packages --global solaar
 
 # Load Logitech HID kernel modules on boot
