@@ -82,7 +82,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=argoproj/argo-cd versioning=semver extractVersion=^v(?<version>.+)$
                     - name: argocd
-                      version: "3.6.4"
+                      version: "3.6.7"
                       url: "https://github.com/argoproj/argo-cd/releases/download/v{version}/\
                           argocd-linux-amd64"
                       sha: "https://github.com/argoproj/argo-cd/releases/download/v{version}/\
@@ -201,7 +201,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=helmfile/helmfile versioning=semver extractVersion=^v(?<version>.+)$
                     - name: helmfile
-                      version: "1.8.7"
+                      version: "1.9.0"
                       url: "https://github.com/helmfile/helmfile/releases/download/v{version}/\
                           helmfile_{version}_linux_amd64.tar.gz"
                       sha: "https://github.com/helmfile/helmfile/releases/download/v{version}/\
@@ -255,7 +255,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=siderolabs/talos versioning=semver extractVersion=^v(?<version>.+)$
                     - name: talosctl
-                      version: "1.14.7"
+                      version: "1.14.8"
                       url: "https://github.com/siderolabs/talos/releases/download/v{version}/\
                           talosctl-linux-amd64"
                       sha: "https://github.com/siderolabs/talos/releases/download/v{version}/\
@@ -273,7 +273,7 @@ jobs:
                     # Retired from Fedora 45 (golang-oras was orphaned); repackage upstream.
                     # renovate: datasource=github-releases depName=oras-project/oras versioning=semver extractVersion=^v(?<version>.+)$
                     - name: oras
-                      version: "1.4.0"
+                      version: "1.5.0"
                       url: "https://github.com/oras-project/oras/releases/download/v{version}/\
                           oras_{version}_linux_amd64.tar.gz"
                       sha: "https://github.com/oras-project/oras/releases/download/v{version}/\
@@ -290,7 +290,7 @@ jobs:
                     # Retired from Fedora 45 (fails to build); ship just the client.
                     # renovate: datasource=github-releases depName=etcd-io/etcd versioning=semver extractVersion=^v(?<version>.+)$
                     - name: etcdctl
-                      version: "3.7.4"
+                      version: "3.7.5"
                       url: "https://github.com/etcd-io/etcd/releases/download/v{version}/\
                           etcd-v{version}-linux-amd64.tar.gz"
                       sha: "https://github.com/etcd-io/etcd/releases/download/v{version}/\
@@ -870,7 +870,7 @@ jobs:
             # The checksum is read from the release's checksums file below, so a
             # bump is just this line.
             # renovate: datasource=github-releases depName=oras-project/oras versioning=semver extractVersion=^v(?<version>.+)$
-            ORAS_VERSION: "1.4.0"
+            ORAS_VERSION: "1.5.0"
             # Move :latest only for pushes (main and v* tags). PR builds, Renovate's
             # included, publish just their version tag, so the nightly image build
             # (which pulls :latest) never ships an unmerged update.
