@@ -50,7 +50,7 @@ jobs:
 
                     # renovate: datasource=github-releases depName=starship/starship versioning=semver extractVersion=^v(?<version>.+)$
                     - name: starship
-                      version: "1.28.0"
+                      version: "1.28.1"
                       url: "https://github.com/starship/starship/releases/download/v{version}/\
                           starship-x86_64-unknown-linux-gnu.tar.gz"
                       sha: "https://github.com/starship/starship/releases/download/v{version}/\
