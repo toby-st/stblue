@@ -163,6 +163,24 @@ echo "$PASS_CLI_HASH  /usr/local/bin/pass-cli" | sha256sum -c -
 chmod +x /usr/local/bin/pass-cli
 
 
+#install the coder cli
+# coder marks its stable line as the latest release, not the newer mainline one.
+# noscripts: %pre creates a coder user, which only the (disabled) server units need.
+CODER_VERSION=$("${CURL[@]}" -I -o /dev/null -w '%{url_effective}' https://github.com/coder/coder/releases/latest)
+if [[ "$CODER_VERSION" != */releases/tag/v* ]]; then
+    echo "ERROR: could not determine latest coder release version." >&2
+    exit 1
+fi
+CODER_VERSION="${CODER_VERSION##*/v}"
+CODER_BASE="https://github.com/coder/coder/releases/download/v${CODER_VERSION}"
+CODER_RPM="coder_${CODER_VERSION}_linux_amd64.rpm"
+"${CURL[@]}" "$CODER_BASE/$CODER_RPM" -o "/tmp/$CODER_RPM"
+fetch "$CODER_BASE/coder_${CODER_VERSION}_checksums.txt" \
+    | awk -v a="$CODER_RPM" '$2 == a' > /tmp/coder-checksums.txt
+(cd /tmp && sha256sum -c coder-checksums.txt)
+dnf install -y --setopt=tsflags=noscripts "/tmp/$CODER_RPM"
+coder version
+
 #install eval
 # only the tag is needed, so follow the redirect instead of using the rate-limited API
 VERSION=$("${CURL[@]}" -I -o /dev/null -w '%{url_effective}' https://github.com/opendidac/opendidac_desktop_release/releases/latest)
